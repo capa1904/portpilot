@@ -234,8 +234,8 @@ func TestDetailViewToggle(t *testing.T) {
 func TestConfirmKillView(t *testing.T) {
 	m := newTestModel()
 
-	// Press 'k' to open kill confirmation
-	updated, _ := m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("k")})
+	// Press 'shift+k' to open kill confirmation
+	updated, _ := m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("K")})
 	m = updated.(Model)
 
 	if m.view != viewConfirmKill {
@@ -396,7 +396,7 @@ func TestEmptyPortsList(t *testing.T) {
 	}
 
 	// Kill on empty should not crash
-	updated, _ = m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("k")})
+	updated, _ = m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("K")})
 	m = updated.(Model)
 	if m.view != viewTable {
 		t.Error("kill on empty list should stay on table view")
