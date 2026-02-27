@@ -169,17 +169,12 @@ func (m Model) handleTableKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	case "g":
 		m.showGroups = !m.showGroups
 		return m, nil
-	case "k":
-		if len(filtered) > 0 && m.cursor < len(filtered) {
-			m.view = viewConfirmKill
-		}
-		return m, nil
 	case "enter":
 		if len(filtered) > 0 && m.cursor < len(filtered) {
 			m.view = viewDetail
 		}
 		return m, nil
-	case "up":
+	case "up", "k":
 		if m.cursor > 0 {
 			m.cursor--
 		}
