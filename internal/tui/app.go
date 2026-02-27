@@ -348,7 +348,7 @@ func (m Model) renderStatusBar() string {
 	hints := []string{
 		statusKeyStyle.Render("?") + " help",
 		statusKeyStyle.Render("/") + " filter",
-		statusKeyStyle.Render("k") + " kill",
+		statusKeyStyle.Render("K") + " kill",
 		statusKeyStyle.Render("q") + " quit",
 	}
 	right := strings.Join(hints, "  ")
