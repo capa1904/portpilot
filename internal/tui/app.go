@@ -193,6 +193,11 @@ func (m Model) handleTableKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			m.sortCol.asc = true
 		}
 		return m, nil
+	case "K":
+		if len(filtered) > 0 && m.cursor < len(filtered) {
+			m.view = viewConfirmKill
+		}
+		return m, nil
 	case "esc":
 		if m.filter != "" {
 			m.filter = ""
